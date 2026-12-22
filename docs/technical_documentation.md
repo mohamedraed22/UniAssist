@@ -53,25 +53,24 @@ Uniassest/
 │   └── retriever.py
 │
 ├── sql/
+│   ├── init_db.py
 │   └── sql_retriever.py
 │
 ├── data/
-│   └── uniassist.db
+│   └── documents/
 │
 ├── docs/
 │   ├── architecture.md
 │   ├── technical_documentation.md
 │   └── tests_and_results.md
 │
-├── chroma_db/
-│
 ├── app.py
-├── .env
+├── .env.example
 ├── .gitignore
 └── README.md
 ```
 
-Cette structure présente les principaux composants du projet.
+La base SQLite et l'index ChromaDB sont générés localement lors de l'installation et ne sont pas publiés. `sql/init_db.py` crée une base de démonstration avec des données anonymisées.
 
 ## 4. Module Agentic RAG
 
@@ -174,7 +173,7 @@ Cette fonctionnalité permet notamment de répondre à des questions concernant 
 - Les compétences demandées sur le marché.
 - Les informations récentes.
 
-Une clé API Tavily est configurée dans le fichier `.env`.
+Une clé API Tavily doit être configurée dans le fichier local `.env`, créé à partir de `.env.example`. Ce fichier local n'est pas publié.
 
 ## 8. Mémoire conversationnelle
 
@@ -234,14 +233,19 @@ ollama pull nomic-embed-text:latest
 
 ### Configuration du fichier .env
 
-```env
-OLLAMA_MODEL=llama3.1:8b
-OLLAMA_EMBED_MODEL=nomic-embed-text:latest
-OLLAMA_BASE_URL=http://localhost:11434
-TAVILY_API_KEY=votre_cle_api
+Copier `.env.example` vers `.env`, puis renseigner une clé Tavily personnelle :
+
+```powershell
+Copy-Item .env.example .env
 ```
 
 Ne jamais publier la véritable clé API dans GitHub.
+
+### Initialisation de la base SQL de démonstration
+
+```bash
+python -m sql.init_db
+```
 
 ### Préparation de la base vectorielle
 

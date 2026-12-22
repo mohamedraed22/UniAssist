@@ -128,24 +128,25 @@ Uniassest/
 │   └── retriever.py
 │
 ├── sql/
+│   ├── init_db.py
 │   └── sql_retriever.py
 │
 ├── data/
-│   └── uniassist.db
+│   └── documents/
 │
 ├── docs/
 │   ├── architecture.md
 │   ├── technical_documentation.md
 │   └── tests_and_results.md
 │
-├── chroma_db/
-│
 ├── app.py
 ├── requirements.txt
-├── .env
+├── .env.example
 ├── .gitignore
 └── README.md
 ```
+
+La base SQLite et l'index ChromaDB sont créés localement pendant l'installation ; ils ne sont pas inclus dans le dépôt.
 
 ## ⚙️ Installation et configuration
 
@@ -161,11 +162,9 @@ Avant de commencer, installer :
 ### 2. Cloner le projet
 
 ```bash
-git clone https://github.com/VOTRE-USERNAME/UniAssist.git
+git clone https://github.com/mohamedraed22/UniAssist.git
 cd UniAssist
 ```
-
-Remplacer `VOTRE-USERNAME` par le nom de votre compte GitHub.
 
 ### 3. Créer un environnement virtuel
 
@@ -194,18 +193,23 @@ ollama pull nomic-embed-text:latest
 
 ### 6. Configurer les variables d'environnement
 
-Créer un fichier `.env` à la racine :
+Copier le modèle de configuration à la racine, puis renseigner sa propre clé Tavily :
 
-```env
-OLLAMA_MODEL=llama3.1:8b
-OLLAMA_EMBED_MODEL=nomic-embed-text:latest
-OLLAMA_BASE_URL=http://localhost:11434
-TAVILY_API_KEY=votre_cle_api
+```powershell
+Copy-Item .env.example .env
 ```
 
-Ne jamais publier la véritable clé API.
+La clé Tavily est nécessaire pour les questions de recherche Web. Ne jamais publier le fichier `.env` ni sa véritable clé API.
 
-### 7. Préparer la base vectorielle
+### 7. Préparer les données SQL de démonstration
+
+Créer la base SQLite locale avec des étudiants de démonstration anonymisés :
+
+```bash
+python -m sql.init_db
+```
+
+### 8. Préparer la base vectorielle
 
 Si la base ChromaDB n'existe pas encore :
 
@@ -213,7 +217,7 @@ Si la base ChromaDB n'existe pas encore :
 python -m rag.ingest
 ```
 
-### 8. Lancer l'application
+### 9. Lancer l'application
 
 ```bash
 streamlit run app.py
