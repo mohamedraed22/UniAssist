@@ -1,0 +1,13 @@
+
+langchain
+langchain-core
+langchain-community
+langchain-text-splitters
+langchain-ollama
+langchain-chroma
+chromadb
+langgraph
+tavily-python
+python-dotenv
+streamlit
+pypdf
